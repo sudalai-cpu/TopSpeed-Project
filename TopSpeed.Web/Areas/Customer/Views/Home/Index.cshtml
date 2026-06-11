@@ -1,0 +1,110 @@
+﻿@using TopSpeed.Domain.ViewModel
+@model HomePostVM
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <form method="post">
+                <div class="row align-items-center justify-content-center">
+                    <div class="col-md-2">
+                        <div class="mb-1">
+                            <label class="form-label">Vehicle Name</label>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="mb-1">
+                            <label class="form-label">Brand</label>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="mb-1">
+                            <label class="form-label">Vehicle Type</label>
+                        </div>
+                    </div>
+                    <div class="col-md-2"></div>
+                    <div class="col-md-2"></div>
+                </div>
+
+                <div class="row align-items-center justify-content-center">
+                    <div class="col-md-2">
+                        <div class="mb-3">
+                            <input asp-for="@Model.searchBox" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="mb-3">
+                            @* Fixed: asp-items and select tag closure *@
+                            <select asp-for="@Model.BrandId" asp-items="@Model.BrandList" class="form-select">
+                                <option value="@Guid.Empty">--All--</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="mb-3">
+                            @* Fixed: asp-items and select tag closure *@
+                            <select asp-for="@Model.VehicleTypeId" asp-items="@Model.VehicleTypeList" class="form-select">
+                                <option value="@Guid.Empty">--All--</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="mb-3">
+                            <button type="submit" class="btn btn-success form-control">Search</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="mb-3">
+                            @* Fixed: resetFilter parameter name *@
+                            <a href="@Url.Action("Index", new { page = 1, resetFilter = true })" class="btn btn-primary form-control">Reset</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@if (Model.Posts != null && Model.Posts.Count > 0)
+{
+    <div class="container">
+        <div class="row">
+            @foreach (var item in Model.Posts)
+            {
+                <div class="col-md-4" style="margin-bottom:20px;">
+                    <div class="card border-2 border border-dark shadow mb-2 bg-white rounded">
+                        <div class="card-header p-0">
+                            <img src="@item.VehicleImage" height="250px" width="100%" style="object-fit:cover;">
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="text-primary text-uppercase" style="font-weight:bold">@item.Name</h6>
+                                    <p class="text-uppercase" style="font-weight:bold; color:red;"><span>@item.PriceFrom.ToString("c")</span></p>
+                                    @* Fixed: Passing ID to details page *@
+                                    <a class="btn btn-success" href="@Url.Action("Details", "Home", new { id = item.ID })">Details</a>
+                                </div>
+                                <div class="col-md-6 text-end ">
+                                    <img src="@item.Brand.BrandLogo" width="60px" height="60px" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+else
+{
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h2 class="text-center text-uppercase text-warning pt-4">No Records to show</h2>
+            </div>
+        </div>
+    </div>
+}p

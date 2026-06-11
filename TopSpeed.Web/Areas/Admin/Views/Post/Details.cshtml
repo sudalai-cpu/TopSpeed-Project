@@ -1,0 +1,196 @@
+﻿@using TopSpeed.Domain.ApplicationEnums
+@model TopSpeed.Domain.Models.Post
+
+<div class="container">
+    <div class="card">
+        <div class="card-header text-center text-uppercase">
+            Brand Details
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+
+                    
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Id</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @Model.ID</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Name</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @Model.Name</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Brand</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @Model.Brand.Name</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>VehicleType</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @Model.VehicleType.Name</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Engine / FuelType</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @((EngineAndFuelType)Model.EngineAndFuelType)</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Transmisson</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @((Transmisson)Model.Transmisson)</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Engine</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @Model.Engine</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Top Speed</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @Model.TopSpeed</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Mileage</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @Model.Mileage</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Range</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @Model.Range</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Seating Capacity</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @Model.SeatingCapacity</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Base Price</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @Model.PriceFrom</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Top End-Price</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @Model.PriceTo</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Rating</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @Model.Ratings</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Created On</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @((Model.CreatedOn == DateTime.MinValue) ? "NA" : Model.CreatedOn.ToString())</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Created By</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            
+                            <p class="card-text">:  @((Model.CreatedBy == String.Empty) ? "NA" : Model.CreatedBy)</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Modified On</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @((Model.ModifiedOn == DateTime.MinValue) ? "NA" : Model.ModifiedOn.ToString())</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="card-text text-uppercase"><strong>Modified By</strong></p>
+                        </div>
+                        <div class="col-md-8">
+                            <p class="card-text">:  @((Model.ModifiedBy == string.Empty) ? "NA" : Model.ModifiedBy)</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-4">
+                    <img src="@Model.VehicleImage" width="100%" />
+                </div>
+
+                <!--div class="col-md-4 d-flex align-items-center justify-content-center">
+                    <div class="card shadow-sm">
+                        <img src="@Model.VehicleImage" class="img-fluid rounded" style="width:100%; object-fit:contain;" alt="Vehicle Image" />
+                    </div>
+                </!--div-->
+                
+            </div>
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <a asp-area="Admin" asp-controller="Post" asp-action="Index" class="btn btn-sm btn-danger">Back</a>
+                    
+                </div>
+               
+            </div>
+        </div>
+    </div>
+</div>

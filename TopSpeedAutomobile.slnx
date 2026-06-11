@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="TopSpeed.Application/TopSpeed.Application.csproj" Id="9b99e169-5603-468f-9dfa-912ef6f32ef2" />
+  <Project Path="TopSpeed.Domain/TopSpeed.Domain.csproj" Id="31d70c96-b519-44f9-be37-f3153a64c4d8" />
+  <Project Path="TopSpeed.Infrastructure/TopSpeed.Infrastructure.csproj" Id="628ff7dd-ae27-432b-af74-07e86895e550" />
+  <Project Path="TopSpeed.Web/TopSpeed.Web.csproj" />
+</Solution>

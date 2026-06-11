@@ -1,0 +1,68 @@
+﻿@model PostVM
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="text-uppercase text-center text-danger">Delete Post</h2>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-8 border p-4 shadow-sm">
+            <form method="post">
+                <input asp-for="Post.ID" hidden />
+                <input asp-for="Post.VehicleImage" hidden />
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Post.Name"></label>
+                        <input asp-for="Post.Name" class="form-control" disabled />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Post.BrandID">Brand</label>
+                        <select asp-for="Post.BrandID" asp-items="@Model.BrandList" class="form-select" disabled>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Post.PriceFrom"></label>
+                        <input asp-for="Post.PriceFrom" class="form-control" disabled />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Post.PriceTo"></label>
+                        <input asp-for="Post.PriceTo" class="form-control" disabled />
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Post.TopSpeed"></label>
+                        <input asp-for="Post.TopSpeed" class="form-control" disabled />
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Post.Mileage"></label>
+                        <input asp-for="Post.Mileage" class="form-control" disabled />
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Post.Ratings"></label>
+                        <input asp-for="Post.Ratings" class="form-control" disabled />
+                    </div>
+
+                    <div class="col-md-12 text-end mt-4">
+                        <a asp-action="Index" class="btn btn-warning">Back</a>
+                        <button type="submit" class="btn btn-danger">Confirm Delete</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-2 text-center">
+                <img src="@Model.Post.VehicleImage" class="img-fluid rounded" alt="Vehicle Image" />
+                <p class="text-muted mt-2">Vehicle Preview</p>
+            </div>
+        </div>
+    </div>
+</div>
